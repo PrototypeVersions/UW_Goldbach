@@ -1,0 +1,38 @@
+PASS  128: closed set from 3 is {3,5,7,11,13,23,29,41}
+PASS  128: no prime pair inside that set
+PASS  128: 19 + 109 is a prime pair
+PASS  128: T=195 gives 67 + 61
+PASS  2200 - 3 = 13^3
+PASS  2200 - 13 = 3^7
+PASS  2200 = 47 + 2153 (both prime)
+PASS  1348: least-factor path 3,5,17,11,7,3
+PASS  1348 = 29 + 1319
+PASS  2408 - 3 = 5*13*37
+PASS  2408 = 37 + 2371
+PASS  98: no prime pair among smaller endpoints 3..15
+PASS  98 = 19 + 79
+PASS  218: spf(215)=5, spf(213)=3
+PASS  218: T=225 gives 7 + 211
+PASS  218: 19,79,139,199 primes in AP
+PASS  326: 323 = 17*19
+PASS  326: rows from T=357,459,561
+PASS  326: T=345 gives 19 + 307
+PASS  54 = 7 + 47
+PASS  126 = 13 + 113
+PASS  150 = 11 + 139
+PASS  330 = 13 + 317
+PASS  Nov: V_k = k(N-k) for all even N < 400
+PASS  128: seed 3 reaches closed set of size 8 (quoted 8), no sink
+PASS  1718: seed 3 reaches closed set of size 28 (quoted 28), no sink
+PASS  1862: seed 3 reaches closed set of size 21 (quoted 21), no sink
+PASS  1928: seed 3 reaches closed set of size 14 (quoted 14), no sink
+PASS  2200: seed 3 reaches closed set of size 2 (quoted 2), no sink
+PASS  6142: seed 3 reaches closed set of size 10 (quoted 10), no sink
+PASS  128: fallback p=11, q=19 | N-3p escapes the closed set to a prime pair (19 + 109)
+PASS  1718: fallback p=11, q=337 | N-3p escapes the closed set to a prime pair (337 + 1381)
+PASS  1862: fallback p=3, q=109 | N-3p escapes the closed set to a prime pair (109 + 1753)
+PASS  1928: fallback p=11, q=379 | N-3p escapes the closed set to a prime pair (379 + 1549)
+PASS  2200: fallback p=3, q=7 | N-3p escapes the closed set to a prime pair (719 + 1481)
+PASS  6142: fallback p=5, q=11 | N-3p escapes the closed set to a prime pair (11 + 6131)
+
+36/36 checks passed
