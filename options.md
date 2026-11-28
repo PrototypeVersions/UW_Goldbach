@@ -4,7 +4,7 @@ This note follows [attempt.md](attempt.md). There I showed that every search bui
 
 | Route | Outcome |
 |---|---|
-| 0. **A complete theorem (polynomial analogue)** | Every monic cubic over every odd finite field is a monic irreducible cubic plus a monic irreducible quadratic, except 8 polynomials over $\mathbb F_3$. Proof and data: [polynomial_goldbach.md](polynomial_goldbach.md), [paper/cubic.pdf](paper/cubic.pdf). |
+| 0. **Complete theorems (polynomial analogue)** | Every monic cubic over every odd finite field is a monic irreducible cubic plus a monic irreducible quadratic, except 8 polynomials over $\mathbb F_3$. Every monic quartic is a monic irreducible quartic plus a monic irreducible cubic, except 6 over $\mathbb F_3$. Proofs and data: [polynomial_goldbach.md](polynomial_goldbach.md), [paper/goldbach_low_degree.pdf](paper/goldbach_low_degree.pdf). |
 | 1. The arch over polynomials $\mathbb F_q[t]$ | **Genuine counterexamples exist** in $\mathbb F_3[t]$ that satisfy every lemma of the June drafts. Parity there is algebraic (Pellet's formula), which is why the large-$q$ case is provable. |
 | 2. Closed sets | A new lemma: the largest member of a closed set is entered from at most one other member. There are no two- or three-element closed sets with members below 1,000 for any $N\le10^{30}$, apart from $\{3,13\}$ at 2,200. Searching the whole graph for every even $N\le3\cdot10^8$ finds closed sets only at Bożek's six targets. |
 | 3. An almost-all theorem for the walk | The walk tests about $\tfrac12\log N$ rows before succeeding, just like independent trials. The restart variant needs at most 1,205 starting points for every even $N\le4\cdot10^{18}$. A proof for the pure walk is out of reach for a stated reason. |

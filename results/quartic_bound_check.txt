@@ -1,0 +1,23 @@
+q=5: 164 (target, B) pairs; smallest N_B - bound = 6.7
+q=7: 293 (target, B) pairs; smallest N_B - bound = 7.7
+q=9: 307 (target, B) pairs; smallest N_B - bound = 2.5
+q=11: 535 (target, B) pairs; smallest N_B - bound = 9.2
+q=13: 647 (target, B) pairs; smallest N_B - bound = 9.8
+q=25: 1027 (target, B) pairs; smallest N_B - bound = 12.7
+q=27: 859 (target, B) pairs; smallest N_B - bound = 3.5
+q=81: 1937 (target, B) pairs; smallest N_B - bound = 6.0
+q=243: 2994 (target, B) pairs; smallest N_B - bound = 10.0
+q=1151: 20672 (target, B) pairs; smallest N_B - bound = 70.4
+q=1153: 20710 (target, B) pairs; smallest N_B - bound = 67.3
+q=1163: 13928 (target, B) pairs; smallest N_B - bound = 70.9
+q=2187: 16381 (target, B) pairs; smallest N_B - bound = 28.6
+identity check q=3: 200 random (target, B) pairs, all exact
+identity check q=5: 200 random (target, B) pairs, all exact
+identity check q=7: 200 random (target, B) pairs, all exact
+identity check q=9: 200 random (target, B) pairs, all exact
+identity check q=11: 200 random (target, B) pairs, all exact
+identity check q=13: 200 random (target, B) pairs, all exact
+identity check q=25: 200 random (target, B) pairs, all exact
+identity check q=27: 200 random (target, B) pairs, all exact
+identity check q=49: 200 random (target, B) pairs, all exact
+identity check q=81: 200 random (target, B) pairs, all exact

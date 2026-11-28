@@ -1,0 +1,177 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{Goldbach's problem for cubic and quartic polynomials over finite fields}
+\author{Blake A. Myers}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+Let $q$ be odd. We show that every monic cubic $F\in\F_q[t]$ is the sum of a monic irreducible cubic and a monic irreducible quadratic, except for eight explicit polynomials over $\F_3$. Allowing the second summand to be linear or quadratic leaves exactly two exceptions, also over $\F_3$. The proof combines an explicit character-sum count, valid for $q\ge83$ (and $q\ge 81$ in characteristic $3$), with an exhaustive computation for the remaining fields. The previously available explicit threshold for cubics, from Bender's theorem, is about $10^{490}$. For quartics we show that every monic quartic is the sum of a monic irreducible quartic and a monic irreducible cubic, except six explicit polynomials over $\F_3$, and that allowing a summand of any lower degree leaves three. Here the character-sum count is valid for $q\ge1151$ (and $q\ge3^7$ in characteristic $3$), against about $10^{1743}$ from Bender's theorem, and a compiled search covers the smaller fields. Exhaustive data in degrees $5$--$8$ over small fields again find exceptions only over $\F_3$.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+Let $q$ be an odd prime power and $F\in\F_q[t]$ monic of degree $n$. A \emph{representation} of $F$ is an identity $F=G+H$ with $G$ monic irreducible of degree $n$ and $H$ monic irreducible of degree less than $n$; it is \emph{strict} if $\deg H=n-1$. Bender \cite{B} proved that strict representations exist once $q>3n^4\,16^{n^4}(n+1)^{8n^4+1}$, and Bender and Pollack \cite{BP} obtained the expected asymptotic count for $q$ large in terms of $n$, without explicit constants.
+
+\begin{theorem}\label{thm:main}
+Let $q$ be odd and $F\in\F_q[t]$ monic of degree $3$.
+\begin{enumerate}
+\item $F$ has a representation unless $q=3$ and $F\in\{t^3+2t+1,\ t^3+2t+2\}$.
+\item $F$ has a strict representation unless $q=3$ and $F$ is one of
+\[t^3+2t\pm1,\ t^3+t^2+2,\ t^3+t^2+t+2,\ t^3+t^2+2t+1,\ t^3+2t^2+2,\ t^3+2t^2+t+2,\ t^3+2t^2+2t.\]
+\end{enumerate}
+Every monic quadratic has a strict representation for every odd $q$.
+\end{theorem}
+
+\begin{theorem}\label{thm:quartic}
+Let $q$ be odd and $F\in\F_q[t]$ monic of degree $4$.
+\begin{enumerate}
+\item $F$ has a representation unless $q=3$ and $F\in\{t^4+2t^2+2,\ t^4+t^3+2t^2+2t+2,\ t^4+2t^3+2t^2+t+2\}$.
+\item $F$ has a strict representation unless $q=3$ and $F$ is one of
+\[t^4+t^2+2t+1,\ t^4+2t^2+2,\ t^4+t^3+t^2+2t+2,\ t^4+t^3+2t^2+2t+2,\ t^4+2t^3+t^2+2t+1,\ t^4+2t^3+2t^2+t+2.\]
+\end{enumerate}
+\end{theorem}
+
+For $n=3$ and $n=4$ Bender's threshold is about $10^{490}$ and $10^{1743}$. We did not find an earlier explicit result in either degree.
+
+\section{Cubics}
+
+Let $\chi$ be the quadratic character of $\F_q$. We use Weil's bound \cite[Thm.~5.41]{LN}: if $f\in\F_q[x]$ of degree $d$ is not a constant times a square, then $|\sum_x\chi(f(x))|\le(d-1)\sqrt q$. A polynomial of degree at most $3$ is irreducible iff it has no root in $\F_q$, and $t^2+ut+v$ is irreducible iff $\chi(u^2-4v)=-1$.
+
+For quadratics, take $H=t+a$: the discriminant of $F-H$ is an affine function of $a$ with nonzero slope, so some $a$ makes it a non-square.
+
+\begin{lemma}\label{lem:lin}
+$F-(t+a)$ is irreducible iff $a\notin\{F(x)-x:x\in\F_q\}$. Hence a representation with linear $H$ exists iff $x\mapsto F(x)-x$ is not a permutation of $\F_q$.
+\end{lemma}
+
+\begin{lemma}\label{lem:conic}
+For $P(x)=x^3+ax^2+bx+c$ we have $P(x_1)-P(x_2)=(x_1-x_2)Q(x_1,x_2)$ with $Q=x_1^2+x_1x_2+x_2^2+a(x_1+x_2)+b$. If $p\ne3$ and $a^2\ne3b$, the conic $Q=0$ is non-degenerate with $q-\chi(-3)\ge q-1$ affine points, at most two on the diagonal. If $p=3$ and $a\ne0$, then $Q=(x_1-x_2)^2+a(x_1+x_2)+b$ has exactly $q$ affine points, one on the diagonal.
+\end{lemma}
+
+\begin{proof}
+The determinant of $Q$ is $(3b-a^2)/4$, its points at infinity satisfy $t^2+t+1=0$, and on the diagonal $Q(x,x)=P'(x)$. In characteristic $3$ substitute $s=x_1-x_2$, $w=x_1+x_2$, so $w=-(s^2+b)/a$.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+For $F=t^3+f_2t^2+f_1t+f_0$ and $u\in\F_q$ let $P_u=F-x^2-ux=x^3+ax^2+bx+c$, so $a=f_2-1$, $b=f_1-u$, $c=f_0$. Let $S_u$ be the number of $v\in\F_q$ for which $t^2+ut+v$ and $F-(t^2+ut+v)$ are both irreducible.
+\begin{enumerate}
+\item[(a)] If $p\ne3$ and $a^2\ne3b$, then $S_u\ge(q-8\sqrt q-10)/6$.
+\item[(b)] If $p=3$, $a\ne0$ and $f=u^2-4P_u$ has distinct roots, then $S_u\ge(q-7\sqrt q-6)/6$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $n(v)$ be the number of roots of $P_u-v$ in $\F_q$, and $m(v)$ the number of ordered pairs $x_1\ne x_2$ with $P_u(x_1)=P_u(x_2)=v$. Inspecting $n\in\{0,1,2,3\}$ gives $\mathbf 1[n(v)=0]=1-n(v)+\frac13m(v)+\frac13\mathbf 1[n(v)=2]$, and $n(v)=2$ only at critical values (at most two). Since $\mathbf 1[\chi(u^2-4v)=-1]=\frac12(1-\chi(u^2-4v))$ for $v\ne u^2/4$, we get $S_u\ge\frac12(M-|T|)-\frac12$ with $M=\sum_v\mathbf 1[n(v)=0]$ and $T=\sum_v\mathbf 1[n(v)=0]\chi(u^2-4v)$.
+
+Since $\sum_v n(v)=q$ and $\sum_v m(v)$ counts the off-diagonal affine points of the conic, Lemma~\ref{lem:conic} gives $M\ge(q-3)/3$ in case (a) and $M\ge(q-1)/3$ in case (b). Next, $\sum_v\chi(u^2-4v)=0$ and $\sum_v n(v)\chi(u^2-4v)=\sum_x\chi(f(x))$. A point $x_1$ has $1+\chi(\delta(x_1))$ partners on the conic, where $\delta(x)=-3x^2-2ax+a^2-4b$, so
+\[\sum_v m(v)\chi(u^2-4v)=\sum_x\chi(f(x))+\sum_x\chi(\delta(x)f(x))-\sum_{\mathrm{diag}}\chi(f).\]
+In case (a), $\deg\delta f=5$. In case (b), $\delta=ax+a^2-b$ is linear and $f$ has three simple roots. Either way $\delta f$ is not a constant times a square, and Weil gives $|T|\le\frac83\sqrt q+\frac43$ in case (a) and $|T|\le\frac73\sqrt q+\frac23$ in case (b).
+\end{proof}
+
+\begin{lemma}\label{lem:char3}
+Let $q=3^k\ge9$ and $F=t^3+t^2+f_1t+f_0$. If $-(f_1-u)$ is a nonzero square, at least $q/3-\sqrt q/3-1>0$ values of $v$ give a strict representation $F=(t^3+Bt+C)+(t^2+ut+v)$.
+\end{lemma}
+
+\begin{proof}
+Here $B=f_1-u$ and $C=f_0-v$. Writing $-B=s^2$, the $\F_3$-linear map $x\mapsto x^3+Bx$ has kernel $\{0,\pm s\}$, so its image $I$ has index $3$ and equals $\ker(y\mapsto\Tr(\gamma y))$ for some $\gamma\ne0$. The cubic is irreducible iff $v-f_0\notin I$. Expanding $\mathbf 1_I$ in the additive characters $\psi(j\gamma y)$, $j=0,1,2$, the cross terms with $\chi(u^2-4v)$ are Gauss sums of modulus $\sqrt q$ and the remaining terms cancel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Case $p\ne3$, $q\ge83$.} Exactly one $u$ has $a^2=3b$; choose another. Proposition~\ref{prop:count}(a) gives $S_u\ge(83-8\sqrt{83}-10)/6>0$.
+
+\emph{Case $p=3$, $q\ge81$, $f_2\ne1$.} In characteristic $3$ the discriminant of $f$ is $a^2b^2-b^3-a^3(f_0-u^2)$, a polynomial in $u$ with leading term $u^3$, so at most three $u$ are excluded. Proposition~\ref{prop:count}(b) gives $S_u\ge2$.
+
+\emph{Case $p=3$, $f_2=1$, $q\ge9$.} Lemma~\ref{lem:char3} gives a strict representation. For part (1) alone, $F-t$ has $x^2$-coefficient $1$, so by Lemma~\ref{lem:conic} it takes some value twice; Lemma~\ref{lem:lin} applies for every $q=3^k$.
+
+\emph{Remaining fields.} For all odd $q<83$ with $p\ne3$, and for $q=3,9,27,81$, every one of the $q^3$ monic cubics was checked by computer in both versions. The only failures are the listed polynomials over $\F_3$.
+
+In each case above the representation found is strict, which proves (2). Part (1) follows from (2) when $q\ne3$, and from the computation when $q=3$.
+\end{proof}
+
+\begin{remark}
+The computation also counts the targets for which $F-t$ is a permutation. There are $q^2$ such targets when $q\equiv2\pmod3$ and $p\ne3$, none when $q\equiv1\pmod 3$, and $q(q+1)/2$ when $p=3$. This agrees with Dickson's classification of cubic permutation polynomials, which the proof does not use. Exact values of $S_u$ on random targets for $81\le q\le243$ exceed the bounds of Proposition~\ref{prop:count} by at least $8$.
+\end{remark}
+
+\section{Quartics}
+
+Since $p\ne2$, replacing $F(t)$ by $F(t+\beta)$ with $\beta=(1-f_3)/4$ makes the $t^3$-coefficient $1$, and translation preserves representations of either kind. So let $F=t^4+t^3+f_2t^2+f_1t+f_0$.
+
+\begin{lemma}\label{lem:biq}
+For odd $q$, $t^4+Bt^2+C$ is irreducible iff $\chi(B^2-4C)=\chi(C)=-1$.
+\end{lemma}
+
+\begin{proof}
+If $B^2-4C$ is a square the polynomial factors as $(t^2-y_1)(t^2-y_2)$. Otherwise $y_1,y_2=y_1^q\in\F_{q^2}\setminus\F_q$, and the polynomial is irreducible iff $y_1$ is a non-square in $\F_{q^2}$, i.e.\ iff its norm $y_1y_2=C$ is a non-square in $\F_q$.
+\end{proof}
+
+For $B\ne0$ and $C\in\F_q$ put $G=t^4+Bt^2+C$ and $H=F-G=t^3+at^2+f_1t+(f_0-C)$ with $a=f_2-B$. With $P(x)=x^3+ax^2+f_1x$, the cubic $H$ is irreducible iff $C-f_0\notin P(\F_q)$. Let $N_B$ be the number of $C$ with $\chi(C)=\chi(B^2-4C)=-1$ and $C-f_0\notin P(\F_q)$; each gives a strict representation. Write $y=C-f_0$, $n(y)=\#P^{-1}(y)$,
+\[w(y)=\tfrac14\bigl(1-\chi(y+f_0)\bigr)\bigl(1-\chi(B^2-4f_0-4y)\bigr),\]
+which for $B\ne0$ is exactly the indicator of $\chi(C)=\chi(B^2-4C)=-1$. Put $A_1=P+f_0$, $A_2=B^2-4f_0-4P$, $\delta(x)=-3x^2-2ax+a^2-4f_1$ and $\Sigma(f)=\sum_x\chi(f(x))$. Note that $A_1,A_2$ are coprime cubics because $B\ne0$.
+
+\begin{lemma}\label{lem:ident}
+For $B\ne0$,
+\[N_B=\sum_yw(y)+\tfrac13\sum_xw(P(x))\bigl(\chi(\delta(x))-2\bigr)-\tfrac13\sum_{P'(x)=0}w(P(x))+\tfrac13\sum_{n(y)=2}w(y).\]
+Consequently $N_B\ge(q-3+E-4d)/12$, where $d=\#\{x:P'(x)=0\}$ and
+\[E=\Sigma(\delta)-\Sigma(\delta A_1)-\Sigma(\delta A_2)+\Sigma(\delta A_1A_2)+2\Sigma(A_1)+2\Sigma(A_2)-2\Sigma(A_1A_2).\]
+\end{lemma}
+
+\begin{proof}
+Use $\mathbf 1[n=0]=1-n+\frac13n(n-1)+\frac13\mathbf 1[n=2]$ for $0\le n\le3$. Here $\sum_yw(y)n(y)=\sum_xw(P(x))$, and $n(y)(n(y)-1)$ counts pairs $x_1\ne x_2$ with $Q(x_1,x_2)=0$ and $P(x_1)=y$, with $Q$ as in Lemma~\ref{lem:conic}. For fixed $x_1$ the monic quadratic $Q(x_1,\cdot)$ has discriminant $\delta(x_1)$, hence $1+\chi(\delta(x_1))$ roots, one of which is $x_1$ iff $P'(x_1)=0$. For the inequality, expand $w(P(x))=\frac14(1-\chi(A_1))(1-\chi(A_2))$, use $\sum_yw(y)=(q-\chi(-1))/4$ \cite[Thm.~5.48]{LN}, bound the diagonal term by $d/3$, and drop the last term.
+\end{proof}
+
+\begin{proposition}\label{prop:quartic}
+Let $B\ne0$ and $a=f_2-B$.
+\begin{enumerate}
+\item[(a)] If $p\ne3$, $a^2\ne3f_1$ and $A_1$ or $A_2$ is squarefree, then $N_B\ge(q-33\sqrt q-12)/12$.
+\item[(b)] If $p=3$, $a\ne0$ and $A_1$, $A_2$ are squarefree, then $N_B\ge(q-30\sqrt q-7)/12$.
+\item[(c)] If $p=3$, $f_1=f_0=0$ and $\chi(a)=-1$, then $N_B\ge(2q-11\sqrt q-3)/12$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\delta$ is a quadratic with discriminant $16(a^2-3f_1)\ne0$, so $|\Sigma(\delta)|=1$, and $d\le2$. The polynomials $A_i$ and $\delta A_i$ have odd degree, and $A_1A_2$ is a product of coprime cubics, so none is a constant times a square. If $A_1$ is squarefree and $\delta A_1A_2$ were a constant times a square, all three roots of $A_1$ would be roots of $\delta$, which is impossible; similarly if $A_2$ is squarefree. Weil's bound gives $|E|\le1+(4+4+7+4+4+10)\sqrt q$.
+
+(b) Now $\delta=ax+a^2-f_1$ is linear, so $\Sigma(\delta)=0$ and $d=1$. Each $\delta A_i$ has degree $4$ with at most one double root, $\delta A_1A_2$ has degree $7$, and $|E|\le(3+3+6+4+4+10)\sqrt q$.
+
+(c) Here $A_1=x^2(x+a)$ and $\delta=a(x+a)$. Then $\Sigma(\delta)=0$, $\Sigma(\delta A_1)=-(q-2)$, $\Sigma(A_1)=1$, $\Sigma(\delta A_1A_2)=2-\Sigma(A_2)$ and $\Sigma(A_1A_2)=1+S$ with $S=\Sigma((x+a)A_2)$. So $E=q-\Sigma(\delta A_2)+\Sigma(A_2)-2S$. Since $A_2'=ax$ and $A_2(0)=A_2(-a)=B^2\ne0$, the polynomial $(x+a)A_2$ is squarefree of degree $4$. Hence $E\ge q-11\sqrt q$. The only $x$ with $P'(x)=0$ is $x=0$, where $w(P(0))=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quartic}]
+\emph{Case $p\ne3$, $q\ge1151$.} Exclude $B=0$ and the at most two $B$ with $a^2=3f_1$. If $(f_1,f_0)\ne(0,0)$, the discriminant of $A_1$ is a non-zero polynomial of degree at most $3$ in $B$. If $f_1=f_0=0$, then $A_2$ has a repeated root iff $27B^2=16(f_2-B)^3$. So some $B$ satisfies the hypotheses of Proposition~\ref{prop:quartic}(a), and $N_B>0$ because $q>1113$.
+
+\emph{Case $p=3$, $q\ge3^7$.} If $(f_1,f_0)\ne(0,0)$, exclude $B\in\{0,f_2\}$, at most $3$ roots of $\operatorname{disc}A_1$ and at most $5$ roots of $\operatorname{disc}A_2$. Proposition~\ref{prop:quartic}(b) gives $N_B>0$ because $q>914$. If $f_1=f_0=0$, take $a$ a non-square with $B=f_2-a\ne0$ and use (c).
+
+\emph{Remaining fields.} For every odd $q<1151$ with $p\ne3$ ($199$ fields) and $q=3^k$, $k\le6$, a compiled search checked all $q^3$ normalised targets. For each target it tries the construction above for every $B\ne0$ in turn. Whatever survives gets a full search over all monic irreducible cubics $H$ with a complete irreducibility test of $F-H$. The only failures are $t^4+t^3+t^2+2t+2$ and $t^4+t^3+2t^2+2t+2$ over $\F_3$, whose translates are the six polynomials in (2). An independent exhaustive search over $\F_3$ gives the same six and, allowing $\deg H<4$, the three in (1). For $q\ne3$, part (1) follows from (2).
+\end{proof}
+
+\begin{remark}
+The identity of Lemma~\ref{lem:ident} was confirmed exactly on random inputs for $q\le81$. Exact values of $N_B$ on random targets at $q=1151,1153,1163$ exceed the bound of Proposition~\ref{prop:quartic}(a) by at least $67$, and at $q=2187$ they exceed the bounds in (b) and (c) by at least $28$.
+\end{remark}
+
+\section{Higher degree}
+
+Exhaustive computation over all monic targets finds exceptions in degree $5$ only over $\F_3$ ($3$ non-strict, $12$ strict), checking $\F_3,\F_5,\F_7,\F_9$. In degree $6$ there is one, over $\F_3$, checking $\F_3,\F_5$. In degrees $7$ and $8$ over $\F_3$ there are none. This suggests that for odd $q\ne3$ every monic polynomial of degree at least $2$ has a strict representation, and that over $\F_3$ the exceptions stop at degree $6$.
+
+\subsection*{Acknowledgments}
+The proofs and computations were carried out with the assistance of Anthropic's Claude. Code: \url{https://github.com/PrototypeVersions/UW_Goldbach}.
+
+\begin{thebibliography}{9}
+\bibitem{B} A.~O. Bender, \emph{Representing an element in $\F_q[t]$ as the sum of two irreducibles}, Mathematika; arXiv:0809.4381.
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\F_q[t]$}, arXiv:0912.1702.
+\bibitem{LN} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997.
+\end{thebibliography}
+
+\end{document}
