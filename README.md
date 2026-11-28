@@ -20,6 +20,7 @@ Companion notes from the earlier GPT session are in the separate UWgoldbach repo
 | [`code/arch.py`](code/arch.py) | Shared sieve and factorisation |
 | [`code/verify_earlier_claims.py`](code/verify_earlier_claims.py) | 36 independent checks of the worked examples from the chat and earlier notes |
 | [`code/conservation.py`](code/conservation.py) | The identity, predicted main terms, twisted arch, divisor-count comparison |
+| [`code/restart_search.py`](code/restart_search.py) | The search with restarts from unvisited primes, on the six trapped targets |
 | [`code/twisted_sample.py`](code/twisted_sample.py) | The twisted-arch comparison on 100 random targets |
 | [`code/backtrack_scan.cpp`](code/backtrack_scan.cpp) | Smallest-factor-first search with backtracking on every even target to a limit below $2^{32}$ |
 | [`results/`](results) | Output of the runs quoted in the text |

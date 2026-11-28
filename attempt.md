@@ -185,6 +185,23 @@ The program stores the smallest prime factor of every odd number below $2^{32}$ 
 
 The six exhausted targets are 128, 1,718, 1,862, 1,928, 2,200 and 6,142, with closed sets of 8, 28, 21, 14, 2 and 10 primes. They are exactly the targets Bożek found below $10^8$, and none appears between 6,142 and $2^{32}$. Each of the six has a prime pair elsewhere on its arch, and the $N-3p$ fallback from the earlier notes escapes each one. The busiest search visited 329 distinct primes, at $N=3{,}379{,}002{,}608$. The run took 25 minutes on two cores. Bożek looked for closed sets anywhere in the graph; this scan follows only the search from the prescribed seed. [Bożek, *Exceptional autonomous components of Goldbach factorization graphs*](https://arxiv.org/abs/1909.09900)
 
+### 5.1 Restarting from an unvisited prime
+
+A natural repair, suggested after this note was first written: when the search exhausts, restart it from any prime in $U_N$ not yet visited. Below $2^{32}$ this is needed only at the six targets above. Restarting from the smallest unvisited prime, `code/restart_search.py` gives the following.
+
+| $N$ | Start points | Prime pair found | Primes that can never reach a pair by moves | Primes above $N/3$ |
+|---:|---|---|---:|---:|
+| 128 | 3, 17, 19 | $19+109$ | 22 of 29 | 17 |
+| 1,718 | 3, 19 | $19+1{,}699$ | 144 of 265 | 161 |
+| 1,862 | 3, 23 | $613+1{,}249$ | 135 of 280 | 169 |
+| 1,928 | 3, 19 | $127+1{,}801$ | 113 of 291 | 177 |
+| 2,200 | 3, 7 | $491+1{,}709$ | 6 of 324 | 197 |
+| 6,142 | 3, 11 | $11+6{,}131$ | 193 of 797 | 491 |
+
+One restart suffices except at 128, where the first restart, 17, is wasted: $128-17=3\cdot37$ and $128-37=7\cdot13$ both lead back into the trap. The trapped region is far larger than the closed set itself, because many primes feed only into it. At 1,718 more than half of all candidates can never reach a pair by moves.
+
+Restarting makes the search **complete**: it finds a pair whenever one exists. That is also why it cannot supply the proof. A prime above $N/3$ never receives an arrow, since every factor of a composite partner is at most a third of it, so a restart is the only way such a prime is ever tested. In a counterexample the algorithm would restart roughly $2N/(3\log N)$ times, try every prime, and stop with nothing. Stopping after trying everything is no more contradictory than cycling forever. Proving that the restarted search always succeeds is the same as proving Goldbach, exactly as in Lemma 2.2.
+
 The computation supports the rule but is not evidence of a proof. By Lemma 2.2, proving that the search never exhausts beyond 6142 would prove Goldbach. In fact it would prove something stronger, because Goldbach does not rule out closed sets like those at 128 and 2200.
 
 ## 6. What a proof along these lines would need
@@ -214,6 +231,7 @@ All scripts are in [`code/`](code). Python needs only numpy. Run every Python sc
 |---|---|---|
 | `verify_earlier_claims.py` | 36 exact checks of the worked examples in the chat and the earlier notes, including the six fallback escapes | 1 s |
 | `conservation.py` | Identity 3.1, the predicted main terms, the twisted arch and the divisor-count comparison. Writes `results/conservation.json` | 15 s for five targets up to $10^7$ |
+| `restart_search.py` | §5.1: restarts on the six trapped targets. Writes `results/restart_six.txt` | 1 s |
 | `twisted_sample.py` | The random-sample check in §4. Writes `results/twisted_sample.txt` | 1 min |
 | `backtrack_scan.cpp` | §5. Output in `results/backtrack_scan_2pow32.txt` | 25 min to $2^{32}$ on two cores; needs 4.3 GB of RAM |
 
