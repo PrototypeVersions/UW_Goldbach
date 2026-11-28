@@ -154,6 +154,16 @@ Each of these adds one of three things that a single integer arch lacks: an extr
 - **Bożek's stronger conjecture**, that no closed set exists beyond 6,142. It is stronger than Goldbach, so it can't be a stepping stone. The scans support it: from the seed to $2^{32}$ and anywhere in the graph to $3\cdot10^8$.
 - **Formalisation.** The closure lemma, the top-element lemma and the $\mathbb F_3[t]$ counterexamples are finite or elementary statements. Formalising them in Lean would fit the planned Formal Conjectures contribution.
 
+## Round 2 (November 28)
+
+**How the function-field case was actually proved.** For $q$ fixed with $q>685{,}090\,p^2$ and degree $\to\infty$, Sawin and Shusterman proved the twin-prime analogue over $\mathbb F_q[T]$, and their proof also gives the Goldbach analogue. [Sawin–Shusterman, Remark 1.2](https://arxiv.org/abs/1808.04001) The key step, in their words, is that on certain special subspaces the Möbius function "can be mimicked by Dirichlet characters". As I understand it, the subspaces come from characteristic $p$. Adding a $p$-th power to $f$ does not change $f'$, so by Pellet's formula $\mu$ becomes a character of a norm form along those directions. This is the mechanism §1 pointed to, now as a theorem. Over $\mathbb Z$ the analogue would be a large structured family of shifts along which $\lambda(n)$ agrees with a Dirichlet character. There is no derivative or Frobenius to produce one. The only known situation where $\lambda$ looks like a character is a Siegel zero, and §5 shows that Goldbach's main term can vanish there.
+
+**Minimal counterexample.** Suppose $N$ is the least even number $>2$ that is not a sum of two primes. Then every $N-2j$ has a representation $p+q$, and every such representation must have $p+2j$ and $q+2j$ composite. This gives nothing new. Taking $q=3$ and $j=(N-p-3)/2$ already turns these conditions into "$N-p$ is composite for every prime $p\le N-5$", which is the hypothesis itself. Knowing Goldbach below $N$ adds no leverage at $N$.
+
+**Chen plus the arch.** In a counterexample, Chen's lower bound still holds: $\gg N/\log^2N$ partners are products of exactly two primes. The sieve's upper and lower bounds for "prime or semiprime" partners stay consistent with having no primes at all. This is the parity barrier again (attempt.md §4).
+
+**Loose end.** The weak negative correlation between $N$ and $2N$ in §6 is still unexplained. One candidate is Chebyshev-type biases modulo primes $\ell>47$. These favour $\chi_\ell(N)=+1$, and $\chi_\ell(2N)=\chi_\ell(2)\chi_\ell(N)$. I have not tested it, and it would not bear on a proof.
+
 ## Where this leaves the attempt
 
 The arch reductio, in every form, is either equivalent to Goldbach (§2 of attempt.md) or blocked by parity (§4 there). The polynomial counterexamples in §1 show this concretely: the drafts' premises are compatible with failure. A proof would need a genuinely new parity-breaking ingredient for the partners $N-p$ of a single arch, something like an integer analogue of Pellet's formula or a bilinear estimate beating the square-root barrier. Nobody currently knows how to obtain either. The most solid outputs of this project are the barrier results themselves, collected in [paper/barriers.pdf](paper/barriers.pdf).
