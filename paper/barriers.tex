@@ -1,0 +1,188 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\li}{\operatorname{li}}
+\newcommand{\disc}{\operatorname{disc}}
+
+\title[Prime-pairing arches and the limits of reductio]{Prime-pairing arches and the limits of\\ reductio arguments for Goldbach's conjecture}
+\author{Blake A. Myers}
+\date{Draft, \today}
+
+\begin{document}
+
+\begin{abstract}
+For an even number $N$, pair each odd prime $p<N$ with its partner $N-p$. A natural strategy for Goldbach's conjecture argues by contradiction: if no partner were prime, following prime factors of composite partners should produce new primes indefinitely. We show that every procedure of this kind, including variants that switch rows or restart, stays inside one finite set of primes and is therefore consistent with a counterexample. The statement ``when the search runs out of fresh factors, some other row is a prime pair'' is equivalent to Goldbach for each $N$. We give the exact counting form of the argument, an identity dividing $\sum_p\log(N-p)$ among Goldbach rows and prime factors of composite partners, and show that standard theorems determine every term except one number of size about $N/2$. A weighting of the rows by $1+\lambda(N-p)$ deletes every Goldbach row while, numerically, leaving every small-modulus divisibility count unchanged up to random fluctuation; this is Selberg's parity obstruction in this language. Over $\F_3[t]$ there are genuine counterexamples, in degrees $3$ to $6$, satisfying every structural lemma the argument uses. Finally we prove that the largest member of a closed set of primes is entered from at most one other member, and report computations of closed sets.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Unpublished drafts by the author (2016--2017) introduced the \emph{prime-pairing arch}: the rows $(p,N-p)$ for odd primes $p<N$. Goldbach's conjecture asks for a row with both entries prime. The drafts proposed several reductio arguments. If every partner $N-p$ were composite, one follows a prime factor $q$ of $N-p$, then a factor of $N-q$, and so on, expecting an endless supply of new primes. Later variants allowed changing to rows selected by multiplicative conditions, backtracking over factor choices, and restarting from unvisited primes. Computations by Bo\.zek \cite{Bozek} and others show that these searches almost always succeed, with a handful of small exceptions.
+
+The purpose of this note is to locate precisely why no argument of this type can prove the conjecture by itself, and what it would have to be supplemented with. The results are elementary. Their value is that they turn vague failure modes into exact statements.
+
+\section{Closure}
+
+Throughout, $N\ge 8$ is even and
+\[
+U_N=\{p \text{ odd prime}: p<N,\ p\nmid N\}.
+\]
+If $N=p+q$ with $p\mid N$ and $q$ prime, then $q=p$; otherwise every representation uses two primes from $U_N$.
+
+\begin{lemma}[closure]\label{lem:closure}
+Let $m$ be odd with $1<m<N$ and $\gcd(m,N)=1$. Every prime factor of $m$ lies in $U_N$.
+\end{lemma}
+
+\begin{proof}
+A prime factor $q$ of $m$ is odd, satisfies $q\le m<N$, and does not divide $N$ because $\gcd(m,N)=1$.
+\end{proof}
+
+The moves in the drafts all take a prime factor of such an $m$. The basic move uses $m=N-p$ with $p\in U_N$, and $\gcd(N-p,N)=\gcd(p,N)=1$. A row switch uses $m=T-N$ or $m=2N-T$ for an odd $T$ coprime to $N$ with $N+1<T<2N-1$. Fallback moves such as $m=N-3p$ keep only factors coprime to $N$. Backtracking and restarts change only the order of moves. Hence:
+
+\begin{proposition}\label{prop:closure}
+Every search built from these moves visits only primes in $U_N$, a set of fewer than $N/2$ elements. If $N$ is not a sum of two primes, every move is always available and the search never finds a pair; it either cycles or exhausts. Let \textup{(E)} be the statement ``if the search exhausts its fresh factors, then some row is a prime pair''. Then \textup{(E)} holds for $N$ if and only if $N$ is a sum of two primes.
+\end{proposition}
+
+\begin{proof}
+The first two sentences follow from Lemma~\ref{lem:closure}. If $N$ is a sum of two primes, the conclusion of (E) is true. If not, the search exhausts or cycles in the finite set $U_N$ while no row is a prime pair, so (E) fails.
+\end{proof}
+
+Bo\.zek \cite{Bozek} states the graph-theoretic form: if $N$ is not a sum of two primes, its factorization graph contains an exceptional autonomous component. The practical conclusion is that a contradiction cannot come from the existence of moves, cycles or closed sets. It has to come from counting.
+
+\section{Conservation of logarithms}
+
+For odd primes $p<N-1$ write $N-p=\prod q^{e_q}$. Grouping the contributions $\log q$ by the cofactor $k=(N-p)/q$ gives the following identity.
+
+\begin{theorem}\label{thm:identity}
+For every even $N\ge 6$,
+\[
+\sum_{p}\log(N-p)=\sum_{k\ \mathrm{odd}}\theta_k(N)+P(N),\qquad
+\theta_k(N)=\sum_{\substack{q\ \mathrm{prime}\\ N-kq\ \mathrm{odd\ prime}}}\log q,
+\]
+where $P(N)=\sum_p\sum_{q^{e}\parallel N-p}(e-1)\log q$ accounts for repeated factors. In particular $\theta_1(N)$ is the log-weighted number of ordered Goldbach representations.
+\end{theorem}
+
+If $N$ had no representation, $\theta_1(N)=0$ and the composite partners would carry all of $\sum_p\log(N-p)$ through their prime factors. This is the exact counting form of the reductio. Split the factor contributions with $k\ge3$ at $Q$ into $S_{\le Q}(N)$ and $S_{>Q}(N)$.
+
+\begin{proposition}\label{prop:known}
+For every $A>0$ there is $B>0$ such that, with $Q=\sqrt N(\log N)^{-B}$,
+\[
+\theta_1(N)+S_{>Q}(N)=M(N)+O_A\!\bigl(N(\log N)^{-A}\bigr),
+\]
+uniformly in even $N$, where
+\[
+M(N)=\int_2^N\frac{\log(N-t)}{\log t}\,dt-\li(N)\!\!\sum_{\substack{3\le q\le Q\\ q\nmid N}}\!\frac{\log q}{q-1}-\li(N)\!\!\sum_{\substack{q\ \mathrm{odd}\\ q\nmid N}}\!\frac{\log q}{(q-1)^2}=\Bigl(\tfrac12+o(1)\Bigr)N.
+\]
+\end{proposition}
+
+\begin{proof}[Sketch]
+The left side of Theorem~\ref{thm:identity} follows from the prime number theorem by partial summation, treating $p>N-N(\log N)^{-A-1}$ separately. The terms with $q\le Q$, and the prime powers $q^j\le Q$ in $P(N)$, follow from the Bombieri--Vinogradov theorem \cite[Thm.~18.9]{Kou}, using $\sum_{j\ge2}1/\varphi(q^j)=1/(q-1)^2$. Prime powers $q^j>Q$ with $j\ge2$ contribute $O(N^{3/4}(\log N)^{B})$ by the trivial count. Subtract.
+\end{proof}
+
+Thus Goldbach for large $N$ is equivalent to the \emph{upper bound} $S_{>Q}(N)<M(N)+O(N(\log N)^{-A})$, which must be accurate to within $\theta_1(N)\asymp\mathfrak S(N)N/\log N$. Table~\ref{tab:cons} shows the decomposition, split at $Q=\sqrt N$, together with the predicted main terms.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & $\theta_1$ & $S_{\le\sqrt N}$ & $S_{>\sqrt N}$ & $\theta_1+S_{>\sqrt N}$ & predicted $M(N)$\\
+\midrule
+$10^6$ & 138{,}064 & 412{,}960 & 425{,}560 & 563{,}624 & 563{,}574\\
+$2^{20}$ & 108{,}716 & 466{,}322 & 440{,}726 & 549{,}442 & 549{,}058\\
+$2^{23}$ & 743{,}430 & 3{,}795{,}927 & 3{,}615{,}049 & 4{,}358{,}479 & 4{,}362{,}315\\
+$10^7$ & 1{,}171{,}022 & 4{,}250{,}657 & 4{,}368{,}457 & 5{,}539{,}479 & 5{,}540{,}469\\
+\bottomrule
+\end{tabular}
+\caption{Exact decomposition of Theorem~\ref{thm:identity} and the main term of Proposition~\ref{prop:known}.}\label{tab:cons}
+\end{table}
+
+\section{The twisted arch}
+
+Let $\lambda$ be Liouville's function and give the row of $p$ the weight $w(p)=1+\lambda(N-p)\in\{0,2\}$.
+
+\begin{proposition}\label{prop:twist}
+\begin{enumerate}
+\item Every Goldbach row has weight $0$.
+\item If $N-p=kq$ then $w(p)=1-\lambda(k)$, so the weighted $\theta_k$ equals $(1-\lambda(k))\theta_k$.
+\item Theorem~\ref{thm:identity} holds verbatim with weights $w(p)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\lambda$ of a prime is $-1$. (2) $\lambda(kq)=-\lambda(k)$. (3) Each row still splits its own logarithm among its prime factors.
+\end{proof}
+
+For $d\le\sqrt N$ let $R_d$ count rows with $d\mid N-p$ and $W_d$ their twisted weight. For $N\in\{10^6,2^{20},2^{23},10^7\}$ the median of $|W_d-R_d|/\sqrt{R_d}$ over $d$ with $R_d\ge100$ is between $0.61$ and $0.75$, close to the $0.674$ of a standard normal. The twisted large-factor weight $\sum w(p)\cdot(\text{contributions } q>\sqrt N)$ equals $99.1$--$99.8\%$ of the real $\theta_1+S_{>\sqrt N}$. On a random sample of $100$ even $N\in[10^6,2\cdot10^6]$ the agreement is equally close for $3\nmid N$, but visibly weaker at this size for $3\mid N$, where partners avoid $3$ and $\lambda$ is biased.
+
+\begin{remark}
+An argument using only Theorem~\ref{thm:identity} and the counts $R_d$ for small $d$ applies equally to the twisted arch, which has no Goldbach rows. This is Selberg's parity obstruction \cite{FI-opera} in arch language. It is heuristic: turning the measurements into a theorem would require cancellation of $\lambda(N-p)$ in progressions, a Chowla-type statement for shifted primes that is open. In the language of the 2016 drafts, the twisted arch keeps exactly the rows on which $p(N-p)$ has an odd number of prime factors. Chen's theorem \cite{Chen} provides a row with at most three, and the step to two is the parity step.
+\end{remark}
+
+\section{Polynomial arches}
+
+Let $q$ be an odd prime and $F\in\F_q[t]$ monic of degree $n$. A row is $(H,F-H)$ with $H$ monic irreducible of degree $1\le\deg H<n$; its partner $F-H$ is monic of degree $n$. A Goldbach representation is a row with irreducible partner, i.e.\ $F=G+H$ with $G,H$ monic irreducible \cite{BP}.
+
+\begin{proposition}
+The structural facts used by the reductio hold in $\F_q[t]$. Factors of a reducible partner have degree $<n$. $H\mid F-H$ iff $H\mid F$. If $D\nmid F$, then $D$ does not divide both $H$ and $F-H$. Irreducibles of every degree exist, and the state space is finite.
+\end{proposition}
+
+An exhaustive computation over $\F_3[t]$ finds monic targets with \emph{no} representation: two of degree $3$, three of degree $4$, three of degree $5$, and one of degree $6$,
+\[
+F=t^6+t^4+t^3+t^2+2t+2,
+\]
+whose $80$ partners are all reducible; e.g.\ $F-(t^2+t+2)=t(t+1)^3(t^2+1)$. There are none of degrees $7$, $8$, $9$ over $\F_3$, none of degrees $2$--$7$ over $\F_5$, and none of degrees $2$--$6$ over $\F_7$. All nine were confirmed independently with a general-purpose factorization routine. Consequently, any argument that uses only the structure listed in the proposition proves a false statement.
+
+The large-$q$ case is provable \cite{BP}. A structural reason is Pellet's formula \cite{Swan}: for squarefree monic $f$ of degree $n$, $\mu(f)=(-1)^n\chi(\disc f)$ with $\chi$ the quadratic character of $\F_q$. We checked it on all $3{,}254$ squarefree monic polynomials of degrees $2$--$5$ over $\F_3$ and $2$--$4$ over $\F_5$ and $\F_7$. Parity is therefore an algebraic function of the coefficients, and twisted weights along an arch become character sums of polynomials, which cancel as $q$ grows. At degree $4$ the mean absolute Liouville bias along an arch falls from $0.28$ at $q=3$ to $0.023$ at $q=13$, and the least share of prime-pair rows rises from $0$ to $0.20$ (the limit is $1/4$). No analogue of Pellet's formula is known over $\Z$.
+
+\section{Closed sets}
+
+A \emph{closed set} for $N$ is a finite set $T$ of odd primes not dividing $N$ such that, for each $x\in T$, $N-x$ is composite with all prime factors in $T$.
+
+\begin{lemma}[top element]\label{lem:top}
+Each $s\in T$ divides the partner of at most one member of $T$ smaller than $s$. In particular the largest member divides at most one partner.
+\end{lemma}
+
+\begin{proof}
+$s\nmid N-s$. If $s\mid N-x$ and $s\mid N-y$ with $x\ne y$ both less than $s$, then $s\mid x-y$ and $0<|x-y|<s$.
+\end{proof}
+
+\begin{corollary}
+If $T=\{p<q<r\}$ is closed and every member divides some other member's partner, then $r$ divides exactly one of $N-p,N-q$, and the other is a prime power with exponent at least $2$: $N-q=p^b$ if $r\mid N-p$, and $N-p=q^a$ if $r\mid N-q$.
+\end{corollary}
+
+For $|T|\le 3$, each partner is a product of powers of the other members, so fixing $T$ and enumerating such products determines $N$. With all members below $1000$ and $N\le10^{30}$, or below $200$ and $N\le10^{100}$, the only closed set with two or three elements is $\{3,13\}$ at $N=2200$. This agrees with Bo\.zek's theorem that 2200 is the only target with a two-vertex exceptional component \cite{Bozek}.
+
+The smallest-factor-first search with backtracking, started at the least odd prime not dividing $N$, finds a prime pair for every even $N\le 4{,}294{,}967{,}294$ except $128$, $1718$, $1862$, $1928$, $2200$, $6142$. These are exactly Bo\.zek's exceptional targets below $10^8$. SCANSENTENCE With restarts from the smallest unvisited prime, the search is complete. It needs at most three starting points below $2^{32}$. By the minimal Goldbach partitions computed by Oliveira e Silva, Herzog and Pardi \cite{OeS}, it needs at most $1{,}205$ starting points for every even $N\le4\cdot10^{18}$.
+
+\section{Discussion}
+
+Proposition~\ref{prop:closure} and the polynomial counterexamples show that a reductio built from the structure of the arch must import quantitative information about primes. Theorem~\ref{thm:identity} and Proposition~\ref{prop:known} show where that information is needed: an upper bound for the large-factor weight accurate to within the Goldbach weight itself. Proposition~\ref{prop:twist} and the measurements show that such a bound cannot come from small-modulus divisibility counts alone. The known framework for overcoming the parity obstruction is the asymptotic sieve of Friedlander and Iwaniec \cite{FI98}, which needs a level of distribution above $2/3$ and a bilinear M\"obius condition. Neither is known for the partners of a single arch, and Ford \cite{Ford} showed that a level of distribution alone below $1$ cannot suffice even for Bombieri's weaker asymptotic sieve. A Siegel zero would not rescue the argument: Matom\"aki and Merikoski \cite{MM} show that one would remove the main term of the Goldbach count at some even numbers.
+
+\subsection*{Acknowledgments}
+The analysis and computations in this note were carried out with the assistance of AI systems (Anthropic's Claude; earlier notes with OpenAI's ChatGPT). All code is available at \url{https://github.com/PrototypeVersions/UW_Goldbach}.
+
+\begin{thebibliography}{99}
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\F_q[t]$}, arXiv:0912.1702.
+\bibitem{Bozek} A.~Bo\.zek, \emph{Exceptional autonomous components of Goldbach factorization graphs}, arXiv:1909.09900.
+\bibitem{Chen} J.~R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+\bibitem{Ford} K.~Ford, \emph{On Bombieri's asymptotic sieve}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), 1663--1674.
+\bibitem{FI98} J.~Friedlander and H.~Iwaniec, \emph{Asymptotic sieve for primes}, Ann.\ of Math.\ \textbf{148} (1998), 1041--1065.
+\bibitem{FI-opera} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{Kou} D.~Koukoulopoulos, \emph{The Distribution of Prime Numbers}, AMS Graduate Studies in Mathematics 203, 2019.
+\bibitem{MM} K.~Matom\"aki and J.~Merikoski, \emph{Siegel zeros, twin primes, Goldbach's conjecture, and primes in short intervals}, Int.\ Math.\ Res.\ Not.\ (2023); arXiv:2112.11412.
+\bibitem{OeS} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, \emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$}, Math.\ Comp.\ \textbf{83} (2014), 2033--2060.
+\bibitem{Swan} R.~G. Swan, \emph{Factorization of polynomials over finite fields}, Pacific J.\ Math.\ \textbf{12} (1962), 1099--1106.
+\end{thebibliography}
+
+\end{document}

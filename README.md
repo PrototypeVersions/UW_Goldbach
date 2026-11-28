@@ -11,6 +11,14 @@ A sustained attempt to turn Blake A. Myers's 2016–2017 prime-pairing-arch draf
 - **§4 The twisted arch.** Weighting rows by $1+\lambda(N-p)$ deletes every Goldbach row. For targets coprime to 3 the divisor counts nevertheless agree with the real arch within random noise, and the missing weight moves into large factors. This is the parity problem on the arch, and it explains why November's threshold of three prime factors is exactly where Chen's theorem stops.
 - **§5 Backtracking to $2^{32}$.** The smallest-factor-first walk with backtracking finds a prime pair on every even target through 4,294,967,294 except the six known exceptional targets below 6,200.
 
+**Follow-up: [options.md](options.md)** works through every further route.
+
+- **Polynomial arches.** Over $\mathbb F_3[t]$ there are genuine counterexamples, e.g. $t^6+t^4+t^3+t^2+2t+2$ is not a sum of two monic irreducibles. Every structural lemma of the June drafts holds there. Pellet's formula makes parity algebraic in $\mathbb F_q[t]$, which is why the large-$q$ case is provable; no integer analogue is known.
+- **Closed sets.** The largest member of a closed set is entered from at most one other member. There are no two- or three-element closed sets with members below 1,000 for $N\le10^{30}$, apart from $\{3,13\}$ at 2,200.
+- **Almost-all, sums of two squares, Siegel zeros, amplification.** Each is worked through, with the reason it stops.
+
+**Short note: [paper/barriers.pdf](paper/barriers.pdf)** (LaTeX source alongside) collects the rigorous results.
+
 Companion notes from the earlier GPT session are in the separate UWgoldbach repository, which this repository does not modify.
 
 ## Code
@@ -23,6 +31,12 @@ Companion notes from the earlier GPT session are in the separate UWgoldbach repo
 | [`code/restart_search.py`](code/restart_search.py) | The search with restarts from unvisited primes, on the six trapped targets |
 | [`code/twisted_sample.py`](code/twisted_sample.py) | The twisted-arch comparison on 100 random targets |
 | [`code/backtrack_scan.cpp`](code/backtrack_scan.cpp) | Smallest-factor-first search with backtracking on every even target to a limit below $2^{32}$ |
+| [`code/ffq_arch.py`](code/ffq_arch.py), [`code/ffq_parity.py`](code/ffq_parity.py) | Polynomial arches over $\mathbb F_q[t]$: survey, counterexamples, Pellet's formula, large-$q$ behaviour |
+| [`code/small_closed_sets.py`](code/small_closed_sets.py) | Two- and three-element closed sets far beyond direct scanning |
+| [`code/closed_scan.cpp`](code/closed_scan.cpp) | Closed sets anywhere in the graph, every even $N$ to a limit |
+| [`code/walk_lengths.py`](code/walk_lengths.py) | Rows tested by the walk before success |
+| [`code/gaussian_side.py`](code/gaussian_side.py) | Twisted arch restricted to $p\equiv1\pmod 4$ |
+| [`code/goldbach_rigidity.py`](code/goldbach_rigidity.py) | Do weak targets cluster? FFT count of all pairs to $4\cdot10^6$ |
 | [`results/`](results) | Output of the runs quoted in the text |
 
 Python scripts need only numpy and should be run as `python3 -I code/<script>.py`.

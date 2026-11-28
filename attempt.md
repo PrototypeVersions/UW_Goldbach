@@ -2,6 +2,8 @@
 
 **Status: Goldbach's conjecture is not proved here.** I tried to turn the reductio from the June 25, 2016 draft and the GPT conversation into a proof, and I could not. This file explains how far the attempt went, which parts are now theorems, which are measurements, and the exact point where every version stops.
 
+**Follow-up.** [options.md](options.md) works through every further route: polynomial arches, closed sets, an almost-all theorem for the walk, sums of two squares, Siegel zeros, amplification and nearby provable statements. [paper/barriers.pdf](paper/barriers.pdf) collects the rigorous results as a short note.
+
 There are four results.
 
 1. **The chain of new factors can never be infinite, on any arch.** Every move in the drafts stays inside one finite set of primes. In a hypothetical counterexample the search simply cycles forever. That is not a contradiction. (§2)

@@ -1,0 +1,199 @@
+{
+ "q=3, n=2": {
+  "targets": 9,
+  "no_representation": 0,
+  "min_reps": 1,
+  "mean_reps": 1.0,
+  "examples": []
+ },
+ "q=3, n=3": {
+  "targets": 27,
+  "no_representation": 2,
+  "min_reps": 0,
+  "mean_reps": 1.7777777777777777,
+  "examples": [
+   "t^3 + 2t + 1",
+   "t^3 + 2t + 2"
+  ]
+ },
+ "q=3, n=4": {
+  "targets": 81,
+  "no_representation": 3,
+  "min_reps": 0,
+  "mean_reps": 3.111111111111111,
+  "examples": [
+   "t^4 + 2t^2 + 2",
+   "t^4 + t^3 + 2t^2 + 2t + 2",
+   "t^4 + 2t^3 + 2t^2 + t + 2"
+  ]
+ },
+ "walk": {
+  "q": 3,
+  "n": 4,
+  "F": "t^4 + 2t^2 + 2",
+  "rows": 14,
+  "walk_from": "t",
+  "visited": [
+   "t",
+   "t + 1",
+   "t + 2",
+   "t^2 + 2t + 2",
+   "t^2 + t + 2",
+   "t^3 + 2t + 2",
+   "t^3 + t^2 + 2"
+  ],
+  "sink": null,
+  "sample_rows": [
+   [
+    "t",
+    "t + 1 * t + 1 * t^2 + t + 2"
+   ],
+   [
+    "t + 1",
+    "t + 2 * t^3 + t^2 + 2"
+   ],
+   [
+    "t + 2",
+    "t * t^3 + 2t + 2"
+   ],
+   [
+    "t^2 + 1",
+    "t + 2 * t + 2 * t + 1 * t + 1"
+   ],
+   [
+    "t^2 + t + 2",
+    "t + 1 * t * t^2 + 2t + 2"
+   ],
+   [
+    "t^2 + 2t + 2",
+    "t + 2 * t * t^2 + t + 2"
+   ],
+   [
+    "t^3 + 2t + 1",
+    "t^2 + t + 2 * t^2 + t + 2"
+   ],
+   [
+    "t^3 + 2t + 2",
+    "t + 2 * t + 2 * t + 1 * t"
+   ]
+  ]
+ },
+ "q=3, n=5": {
+  "targets": 243,
+  "no_representation": 3,
+  "min_reps": 0,
+  "mean_reps": 6.320987654320987,
+  "examples": [
+   "t^5 + 2t + 2",
+   "t^5 + t^4 + t^3 + 2t^2 + t + 2",
+   "t^5 + 2t^4 + t^3 + t^2 + t + 2"
+  ]
+ },
+ "q=3, n=6": {
+  "targets": 729,
+  "no_representation": 1,
+  "min_reps": 0,
+  "mean_reps": 12.729766803840878,
+  "examples": [
+   "t^6 + t^4 + t^3 + t^2 + 2t + 2"
+  ]
+ },
+ "q=3, n=7": {
+  "targets": 2187,
+  "no_representation": 0,
+  "min_reps": 6,
+  "mean_reps": 27.96159122085048,
+  "examples": []
+ },
+ "q=3, n=8": {
+  "targets": 6561,
+  "no_representation": 0,
+  "min_reps": 14,
+  "mean_reps": 62.71604938271605,
+  "examples": []
+ },
+ "q=3, n=9": {
+  "targets": 19683,
+  "no_representation": 0,
+  "min_reps": 42,
+  "mean_reps": 146.24356043286085,
+  "examples": []
+ },
+ "q=5, n=2": {
+  "targets": 25,
+  "no_representation": 0,
+  "min_reps": 2,
+  "mean_reps": 2.0,
+  "examples": []
+ },
+ "q=5, n=3": {
+  "targets": 125,
+  "no_representation": 0,
+  "min_reps": 2,
+  "mean_reps": 4.8,
+  "examples": []
+ },
+ "q=5, n=4": {
+  "targets": 625,
+  "no_representation": 0,
+  "min_reps": 6,
+  "mean_reps": 13.2,
+  "examples": []
+ },
+ "q=5, n=5": {
+  "targets": 3125,
+  "no_representation": 0,
+  "min_reps": 15,
+  "mean_reps": 40.9344,
+  "examples": []
+ },
+ "q=5, n=6": {
+  "targets": 15625,
+  "no_representation": 0,
+  "min_reps": 79,
+  "mean_reps": 136.88448,
+  "examples": []
+ },
+ "q=5, n=7": {
+  "targets": 78125,
+  "no_representation": 0,
+  "min_reps": 310,
+  "mean_reps": 486.968832,
+  "examples": []
+ },
+ "q=7, n=2": {
+  "targets": 49,
+  "no_representation": 0,
+  "min_reps": 3,
+  "mean_reps": 3.0,
+  "examples": []
+ },
+ "q=7, n=3": {
+  "targets": 343,
+  "no_representation": 0,
+  "min_reps": 6,
+  "mean_reps": 9.142857142857142,
+  "examples": []
+ },
+ "q=7, n=4": {
+  "targets": 2401,
+  "no_representation": 0,
+  "min_reps": 21,
+  "mean_reps": 34.285714285714285,
+  "examples": []
+ },
+ "q=7, n=5": {
+  "targets": 16807,
+  "no_representation": 0,
+  "min_reps": 102,
+  "mean_reps": 145.53935860058309,
+  "examples": []
+ },
+ "q=7, n=6": {
+  "targets": 117649,
+  "no_representation": 0,
+  "min_reps": 508,
+  "mean_reps": 679.1037067888379,
+  "examples": []
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "sympy_check": [
+  {
+   "F": "t^3 + 2t + 1",
+   "representations_found_by_sympy": []
+  },
+  {
+   "F": "t^3 + 2t + 2",
+   "representations_found_by_sympy": []
+  },
+  {
+   "F": "t^6 + t^4 + t^3 + t^2 + 2t + 2",
+   "representations_found_by_sympy": []
+  }
+ ],
+ "deg6_walk": {
+  "rows": 80,
+  "every_start_cycles_without_pair": true,
+  "largest_visited_set": 17,
+  "sample_rows": [
+   [
+    "t",
+    "t + 1 * t^2 + t + 2 * t^3 + t^2 + 2t + 1"
+   ],
+   [
+    "t + 1",
+    "t + 2 * t^2 + 1 * t^3 + t^2 + t + 2"
+   ],
+   [
+    "t + 2",
+    "t * t^2 + 2t + 2 * t^3 + t^2 + 2"
+   ],
+   [
+    "t^2 + 1",
+    "t + 2 * t + 2 * t + 2 * t + 1 * t^2 + 2t + 2"
+   ],
+   [
+    "t^2 + t + 2",
+    "t + 1 * t + 1 * t + 1 * t * t^2 + 1"
+   ],
+   [
+    "t^2 + 2t + 2",
+    "t + 2 * t * t * t * t^2 + t + 2"
+   ],
+   [
+    "t^3 + 2t + 1",
+    "t^2 + 2t + 2 * t^2 + t + 2 * t^2 + 1"
+   ],
+   [
+    "t^3 + 2t + 2",
+    "t + 2 * t + 2 * t + 1 * t + 1 * t * t"
+   ],
+   [
+    "t^3 + t^2 + 2",
+    "t + 1 * t * t^4 + 2t^3 + 2t^2 + t + 2"
+   ],
+   [
+    "t^3 + t^2 + t + 2",
+    "t + 2 * t * t^4 + t^3 + 2t^2 + 2t + 2"
+   ]
+  ]
+ },
+ "pellet": {
+  "q=3": "240/240 squarefree monic polynomials of degree 2..5",
+  "q=5": "620/620 squarefree monic polynomials of degree 2..4",
+  "q=7": "2394/2394 squarefree monic polynomials of degree 2..4"
+ },
+ "large_q_n4": {
+  "3": {
+   "rows_per_target": 14,
+   "min_share_irreducible_partner": 0.0,
+   "max_share": 0.6428571428571429,
+   "targets_without_representation": 3,
+   "mean_abs_liouville_bias": 0.2785714285714286
+  },
+  "5": {
+   "rows_per_target": 55,
+   "min_share_irreducible_partner": 0.10909090909090909,
+   "max_share": 0.5454545454545454,
+   "targets_without_representation": 0,
+   "mean_abs_liouville_bias": 0.07636363636363633
+  },
+  "7": {
+   "rows_per_target": 140,
+   "min_share_irreducible_partner": 0.15,
+   "max_share": 0.44285714285714284,
+   "targets_without_representation": 0,
+   "mean_abs_liouville_bias": 0.07642857142857143
+  },
+  "11": {
+   "rows_per_target": 506,
+   "min_share_irreducible_partner": 0.18774703557312253,
+   "max_share": 0.35375494071146246,
+   "targets_without_representation": 0,
+   "mean_abs_liouville_bias": 0.026877470355731226
+  },
+  "13": {
+   "rows_per_target": 819,
+   "min_share_irreducible_partner": 0.2039072039072039,
+   "max_share": 0.34554334554334554,
+   "targets_without_representation": 0,
+   "mean_abs_liouville_bias": 0.0231990231990232
+  }
+ }
+}

@@ -1,0 +1,3 @@
+two-element closed sets, primes < 1000, N <= 10^30: [(2200, (3, 13))]
+three-element closed sets, primes < 1000, N <= 10^30: 0
+top-element lemma holds on every set found

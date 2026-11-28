@@ -1,0 +1,5 @@
+N | rows p=1 mod 4 | Goldbach rows among them | twisted weight on them | median z_d | share z_d<2 | twisted S_large / real (theta1 + S_large)
+1000000 | 39175 | 5402 | 0 | 0.77 | 0.912 | 0.9906
+1048576 | 40952 | 4239 | 0 | 0.66 | 0.950 | 0.9951
+8388608 | 281911 | 24928 | 0 | 0.64 | 0.959 | 0.9970
+10000000 | 332180 | 38807 | 0 | 0.75 | 0.932 | 0.9953

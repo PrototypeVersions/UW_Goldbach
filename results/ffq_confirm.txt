@@ -1,0 +1,10 @@
+9 counterexamples over F_3
+t^3 + 2t + 1                     rows   6 representations 0
+t^3 + 2t + 2                     rows   6 representations 0
+t^4 + 2t^2 + 2                   rows  14 representations 0
+t^4 + t^3 + 2t^2 + 2t + 2        rows  14 representations 0
+t^4 + 2t^3 + 2t^2 + t + 2        rows  14 representations 0
+t^5 + 2t + 2                     rows  32 representations 0
+t^5 + t^4 + t^3 + 2t^2 + t + 2   rows  32 representations 0
+t^5 + 2t^4 + t^3 + t^2 + t + 2   rows  32 representations 0
+t^6 + t^4 + t^3 + t^2 + 2t + 2   rows  80 representations 0

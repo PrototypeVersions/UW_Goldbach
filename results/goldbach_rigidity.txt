@@ -1,0 +1,25 @@
+even N in [1e6, 4e6]: 1498001  min ratio: 0.974  sd of normalised residual: 0.0051
+correlation of residual at N and N+2: -0.0302
+correlation of residual at N and N+4: -0.0356
+correlation of residual at N and N+6: +0.0441
+correlation of residual at N and N+10: -0.0320
+correlation of residual at N and N+20: -0.0314
+correlation of residual at N and N+100: -0.0246
+weakest 1000 targets: mean residual -0.0215 ; their two neighbours: 0.0009
+residual range against local trend: -0.033 0.0313
+correlation of residual at N and 2N: -0.1463 over 498501 pairs
+correlation of residual at N and 3N: -0.1013 over 165334 pairs
+control N vs 2N+2: +0.0319
+control N vs 2N+6: -0.0500
+control N vs 2N-4: +0.0303
+control N vs 2N+30: -0.0615
+N = 0 mod 3, N vs 2N: -0.1120
+N = 1 mod 3, N vs 2N: -0.1033
+N = 2 mod 3, N vs 2N: -0.0848
+mean residual by N mod 3: [-2e-05, 0.00144, -0.00143]
+after removing class means mod 27720, N vs 2N: -0.0895
+after removing class means mod 27720, N vs 3N: -0.0923
+after removing class means mod 27720, N vs N+2: -0.0043
+spread of class means mod 27720: -0.0066 0.0058
+after also removing class means mod each prime 13..47, N vs 2N: -0.0804
+after also removing class means mod each prime 13..47, N vs 3N: -0.0774
