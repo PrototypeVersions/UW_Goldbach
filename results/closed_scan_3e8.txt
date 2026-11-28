@@ -1,0 +1,9 @@
+LIMIT 300000000: even N from 8; least-factor cycles examined 117616690
+targets with a closed set containing no prime pair: 6
+N=128 closed set from a bad cycle (size 8): 3 5 7 11 13 23 29 41
+N=1718 closed set from a bad cycle (size 28): 3 5 7 11 13 17 29 31 37 41 43 53 59 67 79 89 127 137 149 181 211 239 241 383 523 563 569 571
+N=1862 closed set from a bad cycle (size 21): 3 5 11 13 17 41 43 47 53 67 83 107 113 167 179 251 359 593 607 617 619
+N=1928 closed set from a bad cycle (size 14): 3 5 7 11 13 17 53 71 73 103 113 383 619 641
+N=2200 closed set from a bad cycle (size 2): 3 13
+N=6142 closed set from a bad cycle (size 10): 3 5 7 13 17 19 157 227 409 877
+N=6142 closed set from a bad cycle (size 10): 3 5 7 13 17 19 157 227 409 877

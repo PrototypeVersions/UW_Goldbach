@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 backtrack_scan
+paper/*.aux
+paper/*.log
+paper/*.out

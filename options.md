@@ -1,11 +1,11 @@
 # Every option, worked through
 
-This note follows [attempt.md](attempt.md). There I showed that every search built from the drafts' moves is consistent with a counterexample, and that counting arguments based on divisibility run into the parity problem. Here I work through each route that might get past those obstacles, plus three that came up along the way. **None of them proves Goldbach.** Each section says what was established, what was measured, and why the route stops.
+This note follows [attempt.md](attempt.md). There I showed that every search built from the drafts' moves is consistent with a counterexample, and that counting arguments based on divisibility run into the parity problem. Here I work through each route that might get past those obstacles, plus several that came up along the way (§7 and the list at the end). **None of them proves Goldbach.** Each section says what was established, what was measured, and why the route stops.
 
 | Route | Outcome |
 |---|---|
 | 1. The arch over polynomials $\mathbb F_q[t]$ | **Genuine counterexamples exist** in $\mathbb F_3[t]$ that satisfy every lemma of the June drafts. Parity there is algebraic (Pellet's formula), which is why the large-$q$ case is provable. |
-| 2. Closed sets | A new lemma: the largest member of a closed set is entered from at most one other member. There are no two- or three-element closed sets with members below 1,000 for any $N\le10^{30}$, apart from $\{3,13\}$ at 2,200. SCAN_SUMMARY |
+| 2. Closed sets | A new lemma: the largest member of a closed set is entered from at most one other member. There are no two- or three-element closed sets with members below 1,000 for any $N\le10^{30}$, apart from $\{3,13\}$ at 2,200. Searching the whole graph for every even $N\le3\cdot10^8$ finds closed sets only at Bożek's six targets. |
 | 3. An almost-all theorem for the walk | The walk tests about $\tfrac12\log N$ rows before succeeding, just like independent trials. The restart variant needs at most 1,205 starting points for every even $N\le4\cdot10^{18}$. A proof for the pure walk is out of reach for a stated reason. |
 | 4. Sums of two squares | Restricting one prime to $a^2+b^2$ leaves the parity obstruction intact, both measured and in the analysis. |
 | 5. The Siegel-zero dichotomy | It cuts the wrong way. If a Siegel zero existed, the predicted count for some even numbers would lose its main term, so any proof has to survive that world. |
@@ -81,7 +81,7 @@ As a check, with members up to 2,200 and $N\le10^4$ the search finds the four th
 
 **Closed sets anywhere in the graph.** The seed scan in attempt.md §5 only follows the search from one starting prime. `code/closed_scan.cpp` finds every closed set anywhere in the graph, using this reduction. From a bad vertex, repeatedly taking the *least* prime factor of the partner stays among bad vertices below $\sqrt N$ and eventually cycles. So it is enough to test one vertex of each such cycle.
 
-SCAN_DETAIL
+For every even $N$ from 8 to 300,000,000 it examined 117,616,690 least-factor cycles. Closed sets with no prime pair occur at exactly 128, 1,718, 1,862, 1,928, 2,200 and 6,142, Bożek's six targets. This independently confirms his count below $10^8$ and extends it to $3\cdot10^8$. The run took 19 minutes on two cores (`results/closed_scan_3e8.txt`).
 
 **Why size-by-size classification can't finish the job.** In a counterexample the whole of $U_N$, about $N/\log N$ primes, is closed. Ruling out small closed sets says nothing about large ones. Closed sets with fixed members occur for only finitely many $N$, by the $S$-unit theorem in the earlier notes. Members that grow with $N$ need Pillai-type results that don't exist for three or more primes.
 
