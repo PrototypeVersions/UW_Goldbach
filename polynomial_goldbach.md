@@ -18,7 +18,7 @@ $$t^3+2t+1,\ t^3+2t+2,\ t^3+t^2+2,\ t^3+t^2+t+2,\ t^3+t^2+2t+1,\ t^3+2t^2+2,\ t^
 $$t^4+t^2+2t+1,\ t^4+2t^2+2,\ t^4+t^3+t^2+2t+2,\ t^4+t^3+2t^2+2t+2,\ t^4+2t^3+t^2+2t+1,\ t^4+2t^3+2t^2+t+2.$$
 2. Every monic quartic over $\mathbb F_q$ has a representation, except exactly three over $\mathbb F_3$: $t^4+2t^2+2$, $t^4+t^3+2t^2+2t+2$ and $t^4+2t^3+2t^2+t+2$.
 
-For comparison, Bender's general theorem gives strict representations once $q>3n^4\cdot16^{n^4}(n+1)^{8n^4+1}$. That is about $10^{490}$ for $n=3$ and $10^{1743}$ for $n=4$. Here the analytic thresholds are $q\ge83$ for cubics and $q\ge1151$ (or $q\ge3^7$ in characteristic 3) for quartics, and a computer check covers the fields below them. As far as I could find, no explicit result in degree 3 or 4 existed before this.
+For comparison, Bender's general theorem gives strict representations once $q>3n^4\cdot16^{n^4}(n+1)^{8n^4+1}$. That is about $10^{490}$ for $n=3$ and $10^{1743}$ for $n=4$. Here the analytic thresholds are $q\ge83$ for cubics and $q\ge1151$ (or $q\ge3^7$ in characteristic 3) for quartics, and a computer check covers the fields below them. As far as I could find, no explicit result in degree 3 or 4 existed before this. In the opposite regime, $q$ fixed and degree $\to\infty$, Sawin and Shusterman proved the twin-prime analogue for $q>685{,}090\,p^2$ and remark that their proof also gives the Goldbach analogue. [Sawin–Shusterman, Ann. of Math. 196 (2022), Remark 1.2](https://arxiv.org/abs/1808.04001) That covers neither small degree nor small fields such as $\mathbb F_3$.
 
 ## Proofs
 

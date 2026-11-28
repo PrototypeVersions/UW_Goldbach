@@ -24,7 +24,7 @@ Let $q$ be odd. We show that every monic cubic $F\in\F_q[t]$ is the sum of a mon
 
 \section{Statement}
 
-Let $q$ be an odd prime power and $F\in\F_q[t]$ monic of degree $n$. A \emph{representation} of $F$ is an identity $F=G+H$ with $G$ monic irreducible of degree $n$ and $H$ monic irreducible of degree less than $n$; it is \emph{strict} if $\deg H=n-1$. Bender \cite{B} proved that strict representations exist once $q>3n^4\,16^{n^4}(n+1)^{8n^4+1}$, and Bender and Pollack \cite{BP} obtained the expected asymptotic count for $q$ large in terms of $n$, without explicit constants.
+Let $q$ be an odd prime power and $F\in\F_q[t]$ monic of degree $n$. A \emph{representation} of $F$ is an identity $F=G+H$ with $G$ monic irreducible of degree $n$ and $H$ monic irreducible of degree less than $n$; it is \emph{strict} if $\deg H=n-1$. Bender \cite{B} proved that strict representations exist once $q>3n^4\,16^{n^4}(n+1)^{8n^4+1}$, and Bender and Pollack \cite{BP} obtained the expected asymptotic count for $q$ large in terms of $n$, without explicit constants. In the other regime, with $q$ fixed and $n\to\infty$, Sawin and Shusterman \cite{SS} proved the twin-prime analogue over $\F_q[t]$ for $q>685{,}090\,p^2$, where $p$ is the characteristic, and remark that their proof also establishes the Goldbach analogue \cite[Remark~1.2]{SS}. Neither result covers a fixed small degree over small fields, which is the case treated here.
 
 \begin{theorem}\label{thm:main}
 Let $q$ be odd and $F\in\F_q[t]$ monic of degree $3$.
@@ -163,7 +163,7 @@ The identity of Lemma~\ref{lem:ident} was confirmed exactly on random inputs for
 
 \section{Higher degree}
 
-Exhaustive computation over all monic targets finds exceptions in degree $5$ only over $\F_3$ ($3$ non-strict, $12$ strict), checking $\F_3,\F_5,\F_7,\F_9$. In degree $6$ there is one, over $\F_3$, checking $\F_3,\F_5$. In degrees $7$ and $8$ over $\F_3$ there are none. This suggests that for odd $q\ne3$ every monic polynomial of degree at least $2$ has a strict representation, and that over $\F_3$ the exceptions stop at degree $6$.
+Exhaustive computation over all monic targets finds exceptions in degree $5$ only over $\F_3$ ($3$ non-strict, $12$ strict), checking $\F_3,\F_5,\F_7,\F_9$. In degree $6$ there is one, over $\F_3$, checking $\F_3,\F_5$. In degrees $7$ and $8$ over $\F_3$ there are none. This suggests that for odd $q\ne3$ every monic polynomial of degree at least $2$ has a strict representation, and that over $\F_3$ the exceptions stop at degree $6$. For large degree and $q>685{,}090\,p^2$ the Goldbach analogue follows from the work of Sawin and Shusterman \cite{SS}; for small fields such as $\F_3,\dots,\F_{19}$ it remains open.
 
 \subsection*{Acknowledgments}
 The proofs and computations were carried out with the assistance of Anthropic's Claude. Code: \url{https://github.com/PrototypeVersions/UW_Goldbach}.
@@ -172,6 +172,7 @@ The proofs and computations were carried out with the assistance of Anthropic's 
 \bibitem{B} A.~O. Bender, \emph{Representing an element in $\F_q[t]$ as the sum of two irreducibles}, Mathematika; arXiv:0809.4381.
 \bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\F_q[t]$}, arXiv:0912.1702.
 \bibitem{LN} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{SS} W.~Sawin and M.~Shusterman, \emph{On the Chowla and twin primes conjectures over $\F_q[T]$}, Ann.\ of Math.\ (2) \textbf{196} (2022), 457--506; arXiv:1808.04001.
 \end{thebibliography}
 
 \end{document}
