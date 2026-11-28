@@ -17,6 +17,8 @@ A sustained attempt to turn Blake A. Myers's 2016–2017 prime-pairing-arch draf
 - **Closed sets.** The largest member of a closed set is entered from at most one other member. There are no two- or three-element closed sets with members below 1,000 for $N\le10^{30}$, apart from $\{3,13\}$ at 2,200.
 - **Almost-all, sums of two squares, Siegel zeros, amplification.** Each is worked through, with the reason it stops.
 
+**A complete theorem in the polynomial analogue: [polynomial_goldbach.md](polynomial_goldbach.md)** ([paper/cubic.pdf](paper/cubic.pdf)). For every odd $q$, every monic cubic over $\mathbb F_q$ is a monic irreducible cubic plus a monic irreducible quadratic, except exactly eight polynomials over $\mathbb F_3$. Allowing a linear summand too leaves two exceptions. The threshold is explicit, $q\ge83$, against about $10^{490}$ from Bender's general theorem. Exhaustive data in degrees 4–8 find exceptions only over $\mathbb F_3$.
+
 **Short note: [paper/barriers.pdf](paper/barriers.pdf)** (LaTeX source alongside) collects the rigorous results.
 
 Companion notes from the earlier GPT session are in the separate UWgoldbach repository, which this repository does not modify.
@@ -32,6 +34,7 @@ Companion notes from the earlier GPT session are in the separate UWgoldbach repo
 | [`code/twisted_sample.py`](code/twisted_sample.py) | The twisted-arch comparison on 100 random targets |
 | [`code/backtrack_scan.cpp`](code/backtrack_scan.cpp) | Smallest-factor-first search with backtracking on every even target to a limit below $2^{32}$ |
 | [`code/ffq_arch.py`](code/ffq_arch.py), [`code/ffq_parity.py`](code/ffq_parity.py) | Polynomial arches over $\mathbb F_q[t]$: survey, counterexamples, Pellet's formula, large-$q$ behaviour |
+| [`code/gf.py`](code/gf.py), [`code/cubic_theorem.py`](code/cubic_theorem.py), [`code/cubic_strict.py`](code/cubic_strict.py), [`code/poly_survey.py`](code/poly_survey.py) | Finite-field arithmetic for any odd prime power; the computational part of the cubic theorem and checks of its inequalities; degrees 4–8 survey |
 | [`code/small_closed_sets.py`](code/small_closed_sets.py) | Two- and three-element closed sets far beyond direct scanning |
 | [`code/closed_scan.cpp`](code/closed_scan.cpp) | Closed sets anywhere in the graph, every even $N$ to a limit |
 | [`code/walk_lengths.py`](code/walk_lengths.py) | Rows tested by the walk before success |

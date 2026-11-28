@@ -1,0 +1,22 @@
+q= 3 n=4: targets       81; loose exceptions 3; strict exceptions 6; min reps loose 0, strict 0  (0s)
+    loose: ['t^4 + 2t^2 + 2', 't^4 + t^3 + 2t^2 + 2t + 2', 't^4 + 2t^3 + 2t^2 + t + 2']
+    strict: ['t^4 + t^2 + 2t + 1', 't^4 + 2t^2 + 2', 't^4 + t^3 + t^2 + 2t + 2', 't^4 + t^3 + 2t^2 + 2t + 2', 't^4 + 2t^3 + t^2 + 2t + 1', 't^4 + 2t^3 + 2t^2 + t + 2']
+q= 5 n=4: targets      625; loose exceptions 0; strict exceptions 0; min reps loose 6, strict 4  (0s)
+q= 7 n=4: targets     2401; loose exceptions 0; strict exceptions 0; min reps loose 21, strict 16  (0s)
+q= 9 n=4: targets     6561; loose exceptions 0; strict exceptions 0; min reps loose 48, strict 41  (0s)
+q=11 n=4: targets    14641; loose exceptions 0; strict exceptions 0; min reps loose 95, strict 84  (0s)
+q=13 n=4: targets    28561; loose exceptions 0; strict exceptions 0; min reps loose 167, strict 145  (1s)
+q=17 n=4: targets    83521; loose exceptions 0; strict exceptions 0; min reps loose 380, strict 346  (5s)
+q=19 n=4: targets   130321; loose exceptions 0; strict exceptions 0; min reps loose 539, strict 488  (12s)
+q= 3 n=5: targets      243; loose exceptions 3; strict exceptions 12; min reps loose 0, strict 0  (0s)
+    loose: ['t^5 + 2t + 2', 't^5 + t^4 + t^3 + 2t^2 + t + 2', 't^5 + 2t^4 + t^3 + t^2 + t + 2']
+    strict: ['t^5 + 2t + 2', 't^5 + t^3 + t + 2', 't^5 + t^3 + 2t^2 + 2t + 1', 't^5 + 2t^3 + 2', 't^5 + t^4 + 2t^2 + 2t + 2', 't^5 + t^4 + t^3 + 2t^2 + t + 2', 't^5 + t^4 + 2t^3 + t^2 + 2', 't^5 + t^4 + 2t^3 + 2t^2 + 2', 't^5 + 2t^4 + t^2 + 2t + 2', 't^5 + 2t^4 + t^3 + t^2 + t + 2', 't^5 + 2t^4 + 2t^3 + 2t + 1', 't^5 + 2t^4 + 2t^3 + t^2 + 2']
+q= 5 n=5: targets     3125; loose exceptions 0; strict exceptions 0; min reps loose 15, strict 14  (0s)
+q= 7 n=5: targets    16807; loose exceptions 0; strict exceptions 0; min reps loose 102, strict 81  (0s)
+q= 9 n=5: targets    59049; loose exceptions 0; strict exceptions 0; min reps loose 296, strict 238  (4s)
+q= 3 n=6: targets      729; loose exceptions 1; strict exceptions 1; min reps loose 0, strict 0  (0s)
+    loose: ['t^6 + t^4 + t^3 + t^2 + 2t + 2']
+    strict: ['t^6 + t^4 + t^3 + t^2 + 2t + 2']
+q= 5 n=6: targets    15625; loose exceptions 0; strict exceptions 0; min reps loose 79, strict 56  (1s)
+q= 3 n=7: targets     2187; loose exceptions 0; strict exceptions 0; min reps loose 6, strict 3  (0s)
+q= 3 n=8: targets     6561; loose exceptions 0; strict exceptions 0; min reps loose 14, strict 9  (0s)
