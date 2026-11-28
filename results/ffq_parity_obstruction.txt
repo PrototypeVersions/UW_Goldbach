@@ -1,0 +1,15 @@
+degree 3: targets 27; without representation 2; with no parity-allowed row 2; overlap 2
+    t^3 + 2t + 1                     parity-allowed rows: 0 of 6, representations 0
+    t^3 + 2t + 2                     parity-allowed rows: 0 of 6, representations 0
+degree 4: targets 81; without representation 3; with no parity-allowed row 0; overlap 0
+    t^4 + 2t^2 + 2                   parity-allowed rows: 4 of 14, representations 0
+    t^4 + t^3 + 2t^2 + 2t + 2        parity-allowed rows: 4 of 14, representations 0
+    t^4 + 2t^3 + 2t^2 + t + 2        parity-allowed rows: 4 of 14, representations 0
+degree 5: targets 243; without representation 3; with no parity-allowed row 0; overlap 0
+    t^5 + 2t + 2                     parity-allowed rows: 8 of 32, representations 0
+    t^5 + t^4 + t^3 + 2t^2 + t + 2   parity-allowed rows: 8 of 32, representations 0
+    t^5 + 2t^4 + t^3 + t^2 + t + 2   parity-allowed rows: 8 of 32, representations 0
+    mean share of parity-allowed rows over all targets: 0.333
+degree 6: targets 729; without representation 1; with no parity-allowed row 0; overlap 0
+    t^6 + t^4 + t^3 + t^2 + 2t + 2   parity-allowed rows: 28 of 80, representations 0
+    mean share of parity-allowed rows over all targets: 0.333

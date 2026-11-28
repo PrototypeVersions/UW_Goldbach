@@ -40,6 +40,8 @@ Every lemma of the June 25 draft holds here.
 
 The degree-6 target has 80 rows. All 80 partners are reducible. For example, the partner of $t^2+t+2$ is $(t+1)^3\,t\,(t^2+1)$. The June walk cycles from every one of the 80 starting rows, and the largest set it visits has 17 elements.
 
+**Two of them fail purely because of parity.** By Stickelberger's theorem, an irreducible partner of degree $n$ must have $\chi(\operatorname{disc})=(-1)^{n-1}$. For both degree-3 counterexamples, *every* partner has the opposite sign, so no row can be a prime pair for a purely algebraic reason. That is Selberg's parity obstruction, realised as an actual failure of Goldbach in a sibling ring. The counterexamples of degrees 4–6 are different: a third of their rows pass the parity test (4 of 14, 8 of 32, 28 of 80), but every such partner splits into three or more factors (`code/ffq_parity_obstruction.py`).
+
 **What this settles.** Any argument that uses only the features listed above would prove a false statement in $\mathbb F_3[t]$. The June 21 and June 25 arguments are of that kind: they use unique factorisation, reflection, finiteness and the existence of primes of each size. A proof over the integers has to use something these polynomial rings lack in small degree. In practice that means quantitative prime counting with error terms strong enough to kick in for large $N$. Over $\mathbb F_3$ there are none at degrees 7, 8 and 9: small exceptions stop, as they tend to.
 
 **Why the large-$q$ case is provable: Pellet's formula.** For squarefree monic $f$ of degree $n$ and odd $q$,
